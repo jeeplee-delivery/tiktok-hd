@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.0.2" />
+  <meta name="app-version" content="1.0.3" />
   <title>TikTok HD — تيك توك إتش دي | تجهيز فيديوهات وصور تيك توك بأعلى جودة</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -74,7 +74,7 @@
         </div>
         <div>
           <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">TikTok HD</h1>
-          <p class="text-xs text-zinc-400">تيك توك إتش دي • <span id="appVersionBadge" class="text-red-400 font-semibold" dir="ltr">v1.0.2</span></p>
+          <p class="text-xs text-zinc-400">تيك توك إتش دي • <span id="appVersionBadge" class="text-red-400 font-semibold" dir="ltr">v1.0.3</span></p>
         </div>
       </div>
 
@@ -261,10 +261,10 @@
         <!-- Image Options -->
         <div id="imageOptions" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label for="imageScaleSelect" class="block text-xs text-zinc-400 mb-1.5">الدقة القصوى</label>
+            <label for="imageScaleSelect" class="block text-xs text-zinc-400 mb-1.5">الدقة القصوى لـ TikTok</label>
             <select id="imageScaleSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
-              <option value="1440" selected>★ المفضل: 1440px (دقة عالية جداً)</option>
-              <option value="1080">1080px (قياسي 9:16)</option>
+              <option value="1080" selected>★ المفضل: 1080×1920 (أعلى دقة دون تصغير تيك توك)</option>
+              <option value="1440">1440p (قد يخفضها تيك توك إلى 1080p)</option>
               <option value="0">الأبعاد الأصلية كما هي</option>
             </select>
           </div>
@@ -273,15 +273,16 @@
             <label for="imageAspectSelect" class="block text-xs text-zinc-400 mb-1.5">تناسب الأبعاد</label>
             <select id="imageAspectSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
               <option value="keep" selected>الأبعاد الأصلية</option>
-              <option value="blur_916">إطار عمودي 9:16 بخلفية ضبابية</option>
+              <option value="blur_916">إطار عمودي 9:16 (1080×1920) بخلفية ضبابية</option>
             </select>
           </div>
 
           <div>
             <label for="imageFormatSelect" class="block text-xs text-zinc-400 mb-1.5">الصيغة والجودة</label>
             <select id="imageFormatSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
-              <option value="image/jpeg" selected>★ المفضل: JPEG عالي الجودة (95%)</option>
-              <option value="image/png">PNG بدون فقدان جودة</option>
+              <option value="image/jpeg" selected>★ المفضل: JPEG جودة قصوى (100%)</option>
+              <option value="image/png">PNG بدون ضغط نهائياً (للتصاميم والنصوص)</option>
+              <option value="image/webp">WebP جودة قصوى (100%)</option>
               <option value="original">حفظ الملف الأصلي كما هو</option>
             </select>
           </div>
@@ -772,7 +773,7 @@
         let targetH = natH;
 
         if (aspect === 'blur_916') {
-          targetW = maxDim === 1440 ? 1080 : (maxDim === 0 ? 1080 : maxDim);
+          targetW = maxDim === 1440 ? 1440 : 1080;
           targetH = Math.round(targetW * (16 / 9));
           canvas.width = targetW;
           canvas.height = targetH;
@@ -790,14 +791,12 @@
           const fgH = natH * fitScale;
           ctx.drawImage(img, (targetW - fgW) / 2, (targetH - fgH) / 2, fgW, fgH);
         } else {
-          if (maxDim > 0 && Math.max(targetW, targetH) > maxDim) {
-            if (targetW >= targetH) {
-              targetH = Math.max(1, Math.round((targetH / targetW) * maxDim));
-              targetW = maxDim;
-            } else {
-              targetW = Math.max(1, Math.round((targetW / targetH) * maxDim));
-              targetH = maxDim;
-            }
+          if (maxDim > 0) {
+            const boxW = natW >= natH ? Math.round(maxDim * (16 / 9)) : maxDim;
+            const boxH = natW >= natH ? maxDim : Math.round(maxDim * (16 / 9));
+            const scale = Math.min(1, boxW / natW, boxH / natH);
+            targetW = Math.max(1, Math.round(natW * scale));
+            targetH = Math.max(1, Math.round(natH * scale));
           }
           canvas.width = targetW;
           canvas.height = targetH;
@@ -805,11 +804,11 @@
         }
 
         const outMime = format === 'original' ? 'image/jpeg' : format;
-        let blob = await canvasToSafeBlob(canvas, outMime, 0.95);
+        let blob = await canvasToSafeBlob(canvas, outMime, 1.0);
         if (!blob) blob = state.cachedBlob || state.file;
 
-        setProgress(100, 'اكتمل تجهيز الصورة');
-        const ext = (blob.type === 'image/png') ? '.png' : '.jpg';
+        setProgress(100, 'اكتمل تجهيز الصورة بأعلى جودة');
+        const ext = (blob.type === 'image/png') ? '.png' : ((blob.type === 'image/webp') ? '.webp' : '.jpg');
         const baseName = state.file.name.replace(/\.[^.]+$/, '');
         return [{
           id: 'img-1',
