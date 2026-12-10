@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="1.0.1" />
+  <meta name="app-version" content="1.0.2" />
   <title>TikTok HD — تيك توك إتش دي | تجهيز فيديوهات وصور تيك توك بأعلى جودة</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -74,7 +74,7 @@
         </div>
         <div>
           <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">TikTok HD</h1>
-          <p class="text-xs text-zinc-400">تيك توك إتش دي • <span id="appVersionBadge" class="text-red-400 font-semibold" dir="ltr">v1.0.1</span></p>
+          <p class="text-xs text-zinc-400">تيك توك إتش دي • <span id="appVersionBadge" class="text-red-400 font-semibold" dir="ltr">v1.0.2</span></p>
         </div>
       </div>
 
@@ -161,7 +161,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
           <!-- Preview with optional TikTok Safe Zone overlay -->
           <div class="relative rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center min-h-[220px] max-h-80 w-full">
-            <video id="videoPreview" controls playsinline webkit-playsinline preload="metadata" class="hidden w-full max-h-80 object-contain"></video>
+            <video id="videoPreview" controls playsinline webkit-playsinline muted preload="auto" class="hidden w-full max-h-80 object-contain"></video>
             <img id="imagePreview" alt="معاينة الصورة" class="hidden max-h-80 w-auto mx-auto object-contain" />
             <div id="videoPreviewFallback" class="hidden p-4 text-center text-xs text-zinc-400">
               المعاينة المباشرة غير مدعومة لهذه الصيغة في المتصفح، لكن يمكنك معالجتها وتحويلها إلى MP4 بالأسفل.
@@ -546,15 +546,7 @@
         state.kind = isVideo ? 'video' : 'image';
         state.meta = { width: 0, height: 0, duration: 0, size: file.size };
 
-        // Read into memory immediately (Android Chrome content:// safety)
-        try {
-          const ab = await file.arrayBuffer();
-          state.fileBytes = new Uint8Array(ab);
-          state.cachedBlob = new Blob([state.fileBytes], { type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg') });
-          state.objectUrl = URL.createObjectURL(state.cachedBlob);
-        } catch (readErr) {
-          state.objectUrl = URL.createObjectURL(file);
-        }
+        state.objectUrl = URL.createObjectURL(file);
 
         el.workspaceSection.classList.remove('hidden');
         el.fileNameText.textContent = file.name;
@@ -568,7 +560,9 @@
           el.imageOptions.classList.add('hidden');
           el.imagePreview.classList.add('hidden');
           el.videoPreview.classList.remove('hidden');
+          el.videoPreview.muted = false;
           el.videoPreview.src = state.objectUrl;
+          el.videoPreview.load();
           el.metaDuration.textContent = 'جاري القراءة...';
           el.metaDimensions.textContent = '—';
           el.metaRatio.textContent = '—';
@@ -581,6 +575,9 @@
             el.metaDuration.textContent = formatDuration(state.meta.duration);
             el.metaRatio.textContent = calcAspectRatio(state.meta.width, state.meta.height);
             updateCompatBanner();
+            try {
+              if (state.meta.duration > 0.2) el.videoPreview.currentTime = 0.1;
+            } catch (e) {}
           };
           el.videoPreview.onerror = function () {
             el.videoPreview.classList.add('hidden');
@@ -607,6 +604,16 @@
 
         updateCompatBanner();
         el.workspaceSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Cache bytes in background for Android Chrome content:// safety
+        try {
+          const ab = await file.arrayBuffer();
+          state.fileBytes = new Uint8Array(ab);
+          state.cachedBlob = new Blob([state.fileBytes], { type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg') });
+        } catch (readErr) {
+          state.fileBytes = null;
+          state.cachedBlob = file;
+        }
       }
 
       async function toBlobUrl(url, mimeType, label, rewriteEsmBase) {
@@ -645,26 +652,46 @@
         if (state.ffmpegLoaded && state.ffmpeg) return state.ffmpeg;
         el.ffmpegStatusTag.textContent = 'جاري تحميل FFmpeg.wasm...';
         setProgress(5, 'جاري الاتصال بمحرك FFmpeg...');
-        const ffBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/';
-        const coreBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/';
-        const mod = await import(ffBase + 'index.js');
-        const FFmpegClass = mod && mod.FFmpeg;
-        if (!FFmpegClass) throw new Error('تعذر تهيئة مكتبة FFmpeg ESM');
-        const ffmpeg = new FFmpegClass();
-        ffmpeg.on('progress', function (ev) {
-          if (ev && typeof ev.progress === 'number') {
-            setProgress(15 + ev.progress * 80, 'جاري الترميز بمواصفات TikTok...');
+        const cdnPairs = [
+          {
+            ffBase: 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/',
+            coreBase: 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'
+          },
+          {
+            ffBase: 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/esm/',
+            coreBase: 'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/'
           }
-        });
-        const workerURL = await toBlobUrl(ffBase + 'worker.js', 'text/javascript', null, ffBase);
-        const coreURL = await toBlobUrl(coreBase + 'ffmpeg-core.js', 'text/javascript', null, coreBase);
-        const wasmURL = await toBlobUrl(coreBase + 'ffmpeg-core.wasm', 'application/wasm', 'جاري تحميل محرك FFmpeg', null);
-        setProgress(15, 'جاري تشغيل محرك FFmpeg...');
-        await ffmpeg.load({ classWorkerURL: workerURL, coreURL: coreURL, wasmURL: wasmURL });
-        state.ffmpeg = ffmpeg;
-        state.ffmpegLoaded = true;
-        el.ffmpegStatusTag.textContent = 'FFmpeg.wasm جاهز';
-        return ffmpeg;
+        ];
+
+        let lastErr = null;
+        for (let c = 0; c < cdnPairs.length; c++) {
+          const ffBase = cdnPairs[c].ffBase;
+          const coreBase = cdnPairs[c].coreBase;
+          try {
+            const indexURL = await toBlobUrl(ffBase + 'index.js', 'text/javascript', null, ffBase);
+            const mod = await import(indexURL);
+            const FFmpegClass = mod && mod.FFmpeg;
+            if (!FFmpegClass) throw new Error('تعذر تهيئة مكتبة FFmpeg ESM');
+            const ffmpeg = new FFmpegClass();
+            ffmpeg.on('progress', function (ev) {
+              if (ev && typeof ev.progress === 'number') {
+                setProgress(15 + ev.progress * 80, 'جاري الترميز بمواصفات TikTok...');
+              }
+            });
+            const workerURL = await toBlobUrl(ffBase + 'worker.js', 'text/javascript', null, ffBase);
+            const coreURL = await toBlobUrl(coreBase + 'ffmpeg-core.js', 'text/javascript', null, coreBase);
+            const wasmURL = await toBlobUrl(coreBase + 'ffmpeg-core.wasm', 'application/wasm', 'جاري تحميل محرك FFmpeg', null);
+            setProgress(15, 'جاري تشغيل محرك FFmpeg...');
+            await ffmpeg.load({ classWorkerURL: workerURL, coreURL: coreURL, wasmURL: wasmURL });
+            state.ffmpeg = ffmpeg;
+            state.ffmpegLoaded = true;
+            el.ffmpegStatusTag.textContent = 'FFmpeg.wasm جاهز';
+            return ffmpeg;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('تعذر تحميل FFmpeg.wasm');
       }
 
       function dataUrlToBlob(dataUrl, fallbackMime) {
@@ -1142,7 +1169,7 @@
               state.preparedItems = await processVideoWithFFmpeg();
             } catch (ffErr) {
               el.ffmpegStatusTag.textContent = 'فشل FFmpeg: ' + (ffErr && ffErr.message ? ffErr.message.slice(0, 45) : 'خطأ');
-              showToast('تعذر FFmpeg، تم التحويل لمحرك المتصفح', 'info');
+              showToast('تعذر FFmpeg (' + (ffErr && ffErr.message ? ffErr.message : '') + ')، تم التحويل لمحرك المتصفح', 'info');
               state.preparedItems = await processVideoWithBrowserFallback();
             }
           }
