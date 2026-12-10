@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="app-version" content="1.0.1" />
+  <title>TikTok HD — تيك توك إتش دي | تجهيز فيديوهات وصور تيك توك بأعلى جودة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121215;
+      --bg-elevated: #1a1a1f;
+      --accent-red: #dc2626;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-red: rgba(220, 38, 38, 0.45);
+    }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: #f4f4f5;
+      min-height: 100vh;
+    }
+    .card-red-outline {
+      background: linear-gradient(180deg, #141418 0%, #101013 100%);
+      border: 1px solid var(--border-red);
+      box-shadow: 0 0 40px -15px rgba(220, 38, 38, 0.25);
+    }
+    .card-dark {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .drop-active {
+      border-color: #ef4444 !important;
+      background: rgba(220, 38, 38, 0.08) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e11d48 0%, #dc2626 100%);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#09090b]/85 border-b border-white/10">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#16161a] border border-red-600/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="36" height="36" rx="10" stroke="#dc2626" stroke-width="3" stroke-dasharray="18 6" stroke-linecap="round"/>
+            <polygon points="20,14 33,21.5 20,29" fill="#ffffff"/>
+            <rect x="13" y="30" width="22" height="9" rx="2.5" fill="#dc2626"/>
+            <text x="24" y="37" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="6.4">TT HD</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">TikTok HD</h1>
+          <p class="text-xs text-zinc-400">تيك توك إتش دي • <span id="appVersionBadge" class="text-red-400 font-semibold" dir="ltr">v1.0.1</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-red-400"></i>
+          <span>TikTok Studio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-5 pb-16">
+
+    <!-- Web Uploader Advantage Banner -->
+    <section class="card-dark rounded-2xl px-4 py-3 flex items-start sm:items-center justify-between gap-3 border border-red-500/25 bg-red-950/15">
+      <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+        <i data-lucide="globe" class="w-4 h-4 text-red-400 shrink-0 mt-0.5 sm:mt-0"></i>
+        <p class="text-[11px] sm:text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-white">سر الجودة العالية:</strong> الرفع من متصفح <span dir="ltr" class="text-red-300 font-semibold">TikTok Studio</span> يدعم حتى <span dir="ltr">10 GB</span> ومعدل بت <span dir="ltr">10–12 Mbps</span>، بعكس تطبيق أندرويد الذي يضغط الفيديو بشدة فوق <span dir="ltr">72 MB</span>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Upload / Hero Card -->
+    <section id="dropZone" class="card-red-outline rounded-3xl p-5 sm:p-7 text-center transition-colors">
+      <div class="mx-auto w-16 h-16 rounded-2xl bg-[#18181d] border border-white/10 flex items-center justify-center mb-4 shadow-inner">
+        <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="36" height="36" rx="10" stroke="#dc2626" stroke-width="3" stroke-dasharray="18 6" stroke-linecap="round"/>
+          <polygon points="20,14 33,21.5 20,29" fill="#ffffff"/>
+          <rect x="13" y="30" width="22" height="9" rx="2.5" fill="#dc2626"/>
+          <text x="24" y="37" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="6.4">TT HD</text>
+        </svg>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">جهّز فيديوهات تيك توك بأعلى وضوح</h2>
+      <p class="text-sm text-zinc-300 leading-relaxed max-w-xl mx-auto mb-6">
+        ترميز دقيق بمواصفات تيك توك القياسية (<span class="text-white font-semibold" dir="ltr">1080×1920 • H.264 High • AAC 48kHz • CFR • faststart</span>) لتفادي إعادة الضغط المشوّهة، ثم الرفع مباشرة عبر متصفح <span dir="ltr" class="text-white font-semibold">TikTok Studio</span>.
+      </p>
+
+      <input id="mediaInput" type="file" accept="video/*,image/*" class="hidden" />
+      <input id="anyFileInput" type="file" accept=".mp4,.mov,.mkv,.webm,.avi,.jpg,.jpeg,.png,.webp,video/*,image/*" class="hidden" />
+
+      <div class="space-y-3 max-w-md mx-auto">
+        <button id="pickMediaBtn" type="button" class="btn-primary w-full py-3.5 px-5 rounded-2xl text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-red-600/20">
+          <i data-lucide="plus" class="w-5 h-5"></i>
+          <span>اختيار فيديو أو صورة من المعرض</span>
+        </button>
+
+        <button id="browseFilesBtn" type="button" class="w-full py-3 px-5 rounded-2xl bg-[#18181d] hover:bg-[#202027] border border-white/10 text-red-400 font-semibold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="folder-search" class="w-4 h-4"></i>
+          <span>تصفّح الملفات (MOV, MKV, WebM...)</span>
+        </button>
+      </div>
+
+      <div class="mt-5 flex items-center justify-center gap-2 text-xs text-zinc-400">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+        <span>تتم المعالجة محلياً داخل متصفحك — لا تُرسل ملفاتك لأي خادم وسطي.</span>
+      </div>
+    </section>
+
+    <!-- Workspace Section -->
+    <section id="workspaceSection" class="hidden space-y-5">
+
+      <!-- File Info & Preview Card -->
+      <div class="card-dark rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="fileTypeBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-600/20 text-red-400 border border-red-600/30 shrink-0">فيديو</span>
+            <h3 id="fileNameText" class="text-sm font-bold text-white truncate" dir="ltr">video.mp4</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="toggleSafeZoneBtn" type="button" class="text-xs text-zinc-300 hover:text-white px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/10 inline-flex items-center gap-1.5 transition">
+              <i data-lucide="scan" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>المنطقة الآمنة</span>
+            </button>
+            <button id="clearFileBtn" type="button" class="text-xs text-red-300 hover:text-white px-3 py-1.5 rounded-xl bg-red-600/15 hover:bg-red-600/30 border border-red-500/30 inline-flex items-center gap-1.5 shrink-0 transition">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>إعادة ضبط</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+          <!-- Preview with optional TikTok Safe Zone overlay -->
+          <div class="relative rounded-2xl overflow-hidden bg-black border border-white/10 flex items-center justify-center min-h-[220px] max-h-80 w-full">
+            <video id="videoPreview" controls playsinline webkit-playsinline preload="metadata" class="hidden w-full max-h-80 object-contain"></video>
+            <img id="imagePreview" alt="معاينة الصورة" class="hidden max-h-80 w-auto mx-auto object-contain" />
+            <div id="videoPreviewFallback" class="hidden p-4 text-center text-xs text-zinc-400">
+              المعاينة المباشرة غير مدعومة لهذه الصيغة في المتصفح، لكن يمكنك معالجتها وتحويلها إلى MP4 بالأسفل.
+            </div>
+
+            <!-- TikTok UI Safe Zone Overlay -->
+            <div id="safeZoneOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col justify-between p-3">
+              <div class="h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center text-[10px] text-red-200 font-semibold">
+                منطقة البحث و"أتابعه / لك" (أعلى)
+              </div>
+              <div class="flex items-end justify-between gap-2">
+                <div class="flex-1 h-16 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center text-[10px] text-red-200 font-semibold text-center px-2">
+                  منطقة الوصف واسم الحساب والصوت (أسفل)
+                </div>
+                <div class="w-10 h-36 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center text-[9px] text-red-200 font-semibold text-center">
+                  الأزرار
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metadata & Compatibility -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/5">
+                <div class="text-zinc-400 mb-0.5">الحجم الأصلي</div>
+                <div id="metaSize" class="text-sm font-bold text-white" dir="ltr">—</div>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/5">
+                <div class="text-zinc-400 mb-0.5">الأبعاد</div>
+                <div id="metaDimensions" class="text-sm font-bold text-white" dir="ltr">—</div>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/5">
+                <div class="text-zinc-400 mb-0.5">المدة / النوع</div>
+                <div id="metaDuration" class="text-sm font-bold text-white" dir="ltr">—</div>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/5">
+                <div class="text-zinc-400 mb-0.5">النسبة</div>
+                <div id="metaRatio" class="text-sm font-bold text-white" dir="ltr">—</div>
+              </div>
+            </div>
+
+            <div id="compatBanner" class="p-3 rounded-xl text-xs leading-relaxed border"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Processing Controls -->
+      <div class="card-dark rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-red-400"></i>
+            <span>إعدادات المعالجة لـ TikTok</span>
+          </h3>
+          <span id="ffmpegStatusTag" class="text-[11px] px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300">جاهز للمعالجة</span>
+        </div>
+
+        <!-- Video Options -->
+        <div id="videoOptions" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="videoModeSelect" class="block text-xs text-zinc-400 mb-1.5">وضع الجودة ومعدل البت</label>
+            <select id="videoModeSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="web_1080_30" selected>★ المفضل للويب: 1080p (30fps • 10 Mbps • H.264 High)</option>
+              <option value="web_1080_60">جودة قصوى للويب: 1080p (60fps • 12 Mbps • حركة ناعمة)</option>
+              <option value="app_72mb">مخصص لتطبيق أندرويد (ضبط الحجم تحت 70 MB)</option>
+              <option value="hd_720_30">سريع جداً (720p • ultrafast • أسرع 3×)</option>
+              <option value="smart">نسخ مباشر بدون إعادة ترميز (لـ MP4 H.264 الجاهز)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="videoAspectSelect" class="block text-xs text-zinc-400 mb-1.5">تناسب الأبعاد (9:16)</label>
+            <select id="videoAspectSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="keep" selected>الحفاظ على الأبعاد الأصلية (بدون قص)</option>
+              <option value="blur_916">تحويل إلى عمودي 9:16 (1080×1920) بخلفية ضبابية</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="splitDurationSelect" class="block text-xs text-zinc-400 mb-1.5">تقسيم الفيديو الطويل</label>
+            <select id="splitDurationSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="0" selected>بدون تقسيم (مقطع واحد كامل — مثالي للويب)</option>
+              <option value="60">كل 60 ثانية</option>
+              <option value="180">كل 3 دقائق</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="videoEngineSelect" class="block text-xs text-zinc-400 mb-1.5">محرك المعالجة</label>
+            <select id="videoEngineSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="ffmpeg">FFmpeg.wasm (MP4 / H.264 / AAC 48kHz)</option>
+              <option value="browser">المتصفح المباشر (بديل سريع)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Image Options -->
+        <div id="imageOptions" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="imageScaleSelect" class="block text-xs text-zinc-400 mb-1.5">الدقة القصوى</label>
+            <select id="imageScaleSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="1440" selected>★ المفضل: 1440px (دقة عالية جداً)</option>
+              <option value="1080">1080px (قياسي 9:16)</option>
+              <option value="0">الأبعاد الأصلية كما هي</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="imageAspectSelect" class="block text-xs text-zinc-400 mb-1.5">تناسب الأبعاد</label>
+            <select id="imageAspectSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="keep" selected>الأبعاد الأصلية</option>
+              <option value="blur_916">إطار عمودي 9:16 بخلفية ضبابية</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="imageFormatSelect" class="block text-xs text-zinc-400 mb-1.5">الصيغة والجودة</label>
+            <select id="imageFormatSelect" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-red-500">
+              <option value="image/jpeg" selected>★ المفضل: JPEG عالي الجودة (95%)</option>
+              <option value="image/png">PNG بدون فقدان جودة</option>
+              <option value="original">حفظ الملف الأصلي كما هو</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Caption & Hashtags Helper -->
+        <div class="rounded-2xl bg-zinc-900/70 border border-white/5 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="captionInput" class="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+              <i data-lucide="hash" class="w-3.5 h-3.5 text-red-400"></i>
+              <span>وصف الفيديو والهاشتاجات (يُنسخ تلقائياً عند فتح TikTok Studio)</span>
+            </label>
+            <button id="copyCaptionBtn" type="button" class="text-[11px] text-red-400 hover:text-red-300 inline-flex items-center gap-1">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>نسخ النص</span>
+            </button>
+          </div>
+          <textarea id="captionInput" rows="2" placeholder="اكتب وصف المقطع هنا ليتم لصقه في TikTok Studio..." class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 resize-none"></textarea>
+          <div class="flex flex-wrap gap-1.5" id="hashtagChips">
+            <button type="button" data-tag="#اكسبلور" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition">#اكسبلور</button>
+            <button type="button" data-tag="#تيك_توك" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition">#تيك_توك</button>
+            <button type="button" data-tag="#ترند" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition">#ترند</button>
+            <button type="button" data-tag="#fyp" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition" dir="ltr">#fyp</button>
+            <button type="button" data-tag="#foryou" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition" dir="ltr">#foryou</button>
+            <button type="button" data-tag="#viral" class="text-[11px] px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition" dir="ltr">#viral</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="processProgressWrap" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="processProgressLabel" class="text-zinc-300">جاري التجهيز...</span>
+            <span id="processProgressPct" class="text-red-400 font-bold" dir="ltr">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+            <div id="processProgressBar" class="h-full bg-red-600 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button id="prepareBtn" type="button" class="btn-primary flex-1 py-3 px-5 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>تجهيز الملف بأعلى جودة</span>
+          </button>
+          <button id="openTikTokWebBtn" type="button" disabled class="flex-1 py-3 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>نسخ الوصف وفتح TikTok Studio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prepared Segments / Output Card -->
+      <div id="outputSection" class="hidden card-dark rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span>الملفات الجاهزة للرفع في تيك توك</span>
+          </h3>
+          <div class="flex items-center gap-2">
+            <span id="outputCountBadge" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">1 ملف</span>
+            <button id="resetNewUploadBtn" type="button" class="text-xs text-zinc-300 hover:text-white px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 inline-flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5 text-red-400"></i>
+              <span>ملف جديد</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="segmentsList" class="space-y-3"></div>
+
+        <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/5 text-[11px] sm:text-xs text-zinc-300 leading-relaxed">
+          <strong class="text-white">خطوة النشر بأعلى جودة:</strong> اضغط <span class="text-white font-semibold">«حفظ»</span> لتنزيل الملف، ثم اضغط <span class="text-emerald-400 font-semibold">«نسخ الوصف وفتح TikTok Studio»</span>. في متصفح كروم على أندرويد، إذا فتح التطبيق بدلاً من المتصفح، فعّل خيار <span class="text-white">«الموقع الإلكتروني المخصص / Desktop site»</span> من قائمة المتصفح.
+        </div>
+      </div>
+    </section>
+
+    <!-- Important Tips Card -->
+    <section class="card-dark rounded-3xl p-5 sm:p-6 space-y-4">
+      <h3 class="text-base sm:text-lg font-extrabold text-white">لماذا الرفع من المتصفح أفضل من تطبيق تيك توك؟</h3>
+
+      <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 pr-1">
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span>
+          <span><strong class="text-white">تجاوز حد التطبيق (72 MB):</strong> تطبيق أندرويد يضغط الفيديو بقوة ليكون صغيراً، بينما <span dir="ltr">tiktok.com/tiktokstudio/upload</span> يقبل حتى عدة جيجابايت ويحافظ على معدل بت <span dir="ltr">10–12 Mbps</span>.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span>
+          <span><strong class="text-white">ترميز مطابق لمحرك تيك توك:</strong> إخراج الفيديو بصيغة <span dir="ltr">MP4 (H.264 High + yuv420p + AAC 48kHz + CFR + faststart)</span> يقلل إعادة الترميز داخل خوادم تيك توك ويحفظ حدة النصوص والتفاصيل.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span>
+          <span><strong class="text-white">تجنب 4K:</strong> تيك توك يخفض أي فيديو 4K إلى <span dir="ltr">1080p</span> بضغط مزدوج، لذا التصدير المسبق على <span dir="ltr">1080×1920</span> يعطي نتيجة أنقى بكثير.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const APP_MAX_BYTES = 70 * 1024 * 1024; // Safe ceiling for Android TikTok app (~72MB limit)
+
+      const state = {
+        file: null,
+        fileBytes: null,
+        cachedBlob: null,
+        kind: null,
+        objectUrl: null,
+        meta: { width: 0, height: 0, duration: 0, size: 0 },
+        preparedItems: [],
+        ffmpeg: null,
+        ffmpegLoaded: false
+      };
+
+      const el = {
+        toastContainer: document.getElementById('toastContainer'),
+        dropZone: document.getElementById('dropZone'),
+        mediaInput: document.getElementById('mediaInput'),
+        anyFileInput: document.getElementById('anyFileInput'),
+        pickMediaBtn: document.getElementById('pickMediaBtn'),
+        browseFilesBtn: document.getElementById('browseFilesBtn'),
+        workspaceSection: document.getElementById('workspaceSection'),
+        fileTypeBadge: document.getElementById('fileTypeBadge'),
+        fileNameText: document.getElementById('fileNameText'),
+        toggleSafeZoneBtn: document.getElementById('toggleSafeZoneBtn'),
+        safeZoneOverlay: document.getElementById('safeZoneOverlay'),
+        clearFileBtn: document.getElementById('clearFileBtn'),
+        videoPreview: document.getElementById('videoPreview'),
+        imagePreview: document.getElementById('imagePreview'),
+        videoPreviewFallback: document.getElementById('videoPreviewFallback'),
+        metaSize: document.getElementById('metaSize'),
+        metaDimensions: document.getElementById('metaDimensions'),
+        metaDuration: document.getElementById('metaDuration'),
+        metaRatio: document.getElementById('metaRatio'),
+        compatBanner: document.getElementById('compatBanner'),
+        ffmpegStatusTag: document.getElementById('ffmpegStatusTag'),
+        videoOptions: document.getElementById('videoOptions'),
+        imageOptions: document.getElementById('imageOptions'),
+        videoModeSelect: document.getElementById('videoModeSelect'),
+        videoAspectSelect: document.getElementById('videoAspectSelect'),
+        splitDurationSelect: document.getElementById('splitDurationSelect'),
+        videoEngineSelect: document.getElementById('videoEngineSelect'),
+        imageScaleSelect: document.getElementById('imageScaleSelect'),
+        imageAspectSelect: document.getElementById('imageAspectSelect'),
+        imageFormatSelect: document.getElementById('imageFormatSelect'),
+        captionInput: document.getElementById('captionInput'),
+        copyCaptionBtn: document.getElementById('copyCaptionBtn'),
+        hashtagChips: document.getElementById('hashtagChips'),
+        processProgressWrap: document.getElementById('processProgressWrap'),
+        processProgressLabel: document.getElementById('processProgressLabel'),
+        processProgressPct: document.getElementById('processProgressPct'),
+        processProgressBar: document.getElementById('processProgressBar'),
+        prepareBtn: document.getElementById('prepareBtn'),
+        openTikTokWebBtn: document.getElementById('openTikTokWebBtn'),
+        outputSection: document.getElementById('outputSection'),
+        outputCountBadge: document.getElementById('outputCountBadge'),
+        segmentsList: document.getElementById('segmentsList'),
+        resetNewUploadBtn: document.getElementById('resetNewUploadBtn')
+      };
+
+      function showToast(message, type) {
+        const colors = {
+          success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+          error: 'bg-red-950/95 border-red-500/40 text-red-200',
+          info: 'bg-zinc-900/95 border-white/15 text-zinc-100'
+        };
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-2.5 rounded-2xl border text-xs font-semibold shadow-xl max-w-md text-center transition-opacity duration-300 ' + (colors[type] || colors.info);
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          setTimeout(function () { toast.remove(); }, 300);
+        }, 3600);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 MB';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function formatDuration(sec) {
+        if (!sec || !isFinite(sec)) return '—';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function calcAspectRatio(w, h) {
+        if (!w || !h) return '—';
+        function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+        const g = gcd(w, h);
+        const rw = Math.round(w / g);
+        const rh = Math.round(h / g);
+        if (Math.abs(w / h - 9 / 16) < 0.05) return '9:16 (عمودي مثالي)';
+        if (Math.abs(w / h - 16 / 9) < 0.05) return '16:9 (أفقي)';
+        if (rw > 30 || rh > 30) return (w / h).toFixed(2) + ':1';
+        return rw + ':' + rh;
+      }
+
+      function setProgress(pct, label) {
+        el.processProgressWrap.classList.remove('hidden');
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        el.processProgressBar.style.width = clamped + '%';
+        el.processProgressPct.textContent = clamped + '%';
+        if (label) el.processProgressLabel.textContent = label;
+      }
+
+      function clearPrepared() {
+        state.preparedItems.forEach(function (item) {
+          if (item.url) URL.revokeObjectURL(item.url);
+        });
+        state.preparedItems = [];
+        el.segmentsList.innerHTML = '';
+        el.outputSection.classList.add('hidden');
+        el.openTikTokWebBtn.disabled = true;
+      }
+
+      function updateCompatBanner() {
+        const sizeMB = state.meta.size / (1024 * 1024);
+        if (state.kind === 'image') {
+          el.compatBanner.className = 'p-3 rounded-xl text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/25 text-emerald-300';
+          el.compatBanner.textContent = 'الصورة جاهزة للمعالجة بدقة 1440px أو تنسيق 9:16 لنشرها في تيك توك بوضوح تام.';
+          return;
+        }
+        const is4K = Math.max(state.meta.width, state.meta.height) > 1920;
+        const isHorizontal = state.meta.width > state.meta.height && state.meta.width > 0;
+        if (is4K) {
+          el.compatBanner.className = 'p-3 rounded-xl text-xs leading-relaxed border bg-amber-500/10 border-amber-500/25 text-amber-200';
+          el.compatBanner.textContent = 'تنبيه: الفيديو بدقة أعلى من 1080p؛ سيتم تحويله إلى 1080p بمعدل 10 Mbps لمنع خفض الجودة المزدوج في تيك توك.';
+        } else if (isHorizontal) {
+          el.compatBanner.className = 'p-3 rounded-xl text-xs leading-relaxed border bg-amber-500/10 border-amber-500/25 text-amber-200';
+          el.compatBanner.textContent = 'الفيديو أفقي؛ يمكنك اختيار «تحويل إلى عمودي 9:16 بخلفية ضبابية» ليملأ شاشة تيك توك باحترافية.';
+        } else if (sizeMB > 70) {
+          el.compatBanner.className = 'p-3 rounded-xl text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/25 text-emerald-300';
+          el.compatBanner.textContent = 'حجم الملف (' + sizeMB.toFixed(1) + ' MB): يُنصح بالرفع عبر متصفح TikTok Studio للحفاظ على أعلى معدل بت.';
+        } else {
+          el.compatBanner.className = 'p-3 rounded-xl text-xs leading-relaxed border bg-emerald-500/10 border-emerald-500/25 text-emerald-300';
+          el.compatBanner.textContent = 'جاهز للتجهيز بمواصفات تيك توك القياسية (H.264 High + AAC 48kHz + faststart).';
+        }
+      }
+
+      async function handleSelectedFile(file) {
+        if (!file) return;
+        clearPrepared();
+        if (state.objectUrl) {
+          URL.revokeObjectURL(state.objectUrl);
+          state.objectUrl = null;
+        }
+        state.fileBytes = null;
+        state.cachedBlob = null;
+
+        const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|mkv|webm|avi|3gp|m4v)$/i.test(file.name);
+        const isImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|heic)$/i.test(file.name);
+        if (!isVideo && !isImage) {
+          showToast('يرجى اختيار ملف فيديو أو صورة مدعوم', 'error');
+          return;
+        }
+
+        state.file = file;
+        state.kind = isVideo ? 'video' : 'image';
+        state.meta = { width: 0, height: 0, duration: 0, size: file.size };
+
+        // Read into memory immediately (Android Chrome content:// safety)
+        try {
+          const ab = await file.arrayBuffer();
+          state.fileBytes = new Uint8Array(ab);
+          state.cachedBlob = new Blob([state.fileBytes], { type: file.type || (isVideo ? 'video/mp4' : 'image/jpeg') });
+          state.objectUrl = URL.createObjectURL(state.cachedBlob);
+        } catch (readErr) {
+          state.objectUrl = URL.createObjectURL(file);
+        }
+
+        el.workspaceSection.classList.remove('hidden');
+        el.fileNameText.textContent = file.name;
+        el.fileTypeBadge.textContent = isVideo ? 'فيديو' : 'صورة';
+        el.metaSize.textContent = formatBytes(file.size);
+        el.processProgressWrap.classList.add('hidden');
+        el.videoPreviewFallback.classList.add('hidden');
+
+        if (isVideo) {
+          el.videoOptions.classList.remove('hidden');
+          el.imageOptions.classList.add('hidden');
+          el.imagePreview.classList.add('hidden');
+          el.videoPreview.classList.remove('hidden');
+          el.videoPreview.src = state.objectUrl;
+          el.metaDuration.textContent = 'جاري القراءة...';
+          el.metaDimensions.textContent = '—';
+          el.metaRatio.textContent = '—';
+
+          el.videoPreview.onloadedmetadata = function () {
+            state.meta.width = el.videoPreview.videoWidth || 0;
+            state.meta.height = el.videoPreview.videoHeight || 0;
+            state.meta.duration = el.videoPreview.duration || 0;
+            el.metaDimensions.textContent = state.meta.width ? (state.meta.width + '×' + state.meta.height) : 'غير معروف';
+            el.metaDuration.textContent = formatDuration(state.meta.duration);
+            el.metaRatio.textContent = calcAspectRatio(state.meta.width, state.meta.height);
+            updateCompatBanner();
+          };
+          el.videoPreview.onerror = function () {
+            el.videoPreview.classList.add('hidden');
+            el.videoPreviewFallback.classList.remove('hidden');
+            el.metaDuration.textContent = 'غير مقروء مباشرة';
+            updateCompatBanner();
+          };
+        } else {
+          el.imageOptions.classList.remove('hidden');
+          el.videoOptions.classList.add('hidden');
+          el.videoPreview.classList.add('hidden');
+          el.imagePreview.classList.remove('hidden');
+          el.imagePreview.src = state.objectUrl;
+          el.metaDuration.textContent = 'صورة ثابتة';
+
+          el.imagePreview.onload = function () {
+            state.meta.width = el.imagePreview.naturalWidth || 0;
+            state.meta.height = el.imagePreview.naturalHeight || 0;
+            el.metaDimensions.textContent = state.meta.width + '×' + state.meta.height;
+            el.metaRatio.textContent = calcAspectRatio(state.meta.width, state.meta.height);
+            updateCompatBanner();
+          };
+        }
+
+        updateCompatBanner();
+        el.workspaceSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      async function toBlobUrl(url, mimeType, label, rewriteEsmBase) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('تعذر تحميل ملف المحرك (' + res.status + ')');
+        if (rewriteEsmBase) {
+          let txt = await res.text();
+          txt = txt.replace(/from\s+['"]\.\/([^'"]+)['"]/g, "from '" + rewriteEsmBase + "$1'");
+          txt = txt.replace(/import\s*\(\s*['"]\.\/([^'"]+)['"]\s*\)/g, "import('" + rewriteEsmBase + "$1')");
+          return URL.createObjectURL(new Blob([txt], { type: mimeType }));
+        }
+        if (!res.body || !res.body.getReader) {
+          const buf = await res.arrayBuffer();
+          return URL.createObjectURL(new Blob([buf], { type: mimeType }));
+        }
+        const total = parseInt(res.headers.get('content-length') || '0', 10) || 32000000;
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        while (true) {
+          const step = await reader.read();
+          if (step.done) break;
+          chunks.push(step.value);
+          received += step.value.length;
+          if (label) {
+            const mb = (received / (1024 * 1024)).toFixed(1);
+            const totMb = (total / (1024 * 1024)).toFixed(1);
+            const pct = 5 + Math.min(10, (received / total) * 10);
+            setProgress(pct, label + ' (' + mb + ' / ' + totMb + ' MB)');
+          }
+        }
+        return URL.createObjectURL(new Blob(chunks, { type: mimeType }));
+      }
+
+      async function ensureFFmpeg() {
+        if (state.ffmpegLoaded && state.ffmpeg) return state.ffmpeg;
+        el.ffmpegStatusTag.textContent = 'جاري تحميل FFmpeg.wasm...';
+        setProgress(5, 'جاري الاتصال بمحرك FFmpeg...');
+        const ffBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/';
+        const coreBase = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/';
+        const mod = await import(ffBase + 'index.js');
+        const FFmpegClass = mod && mod.FFmpeg;
+        if (!FFmpegClass) throw new Error('تعذر تهيئة مكتبة FFmpeg ESM');
+        const ffmpeg = new FFmpegClass();
+        ffmpeg.on('progress', function (ev) {
+          if (ev && typeof ev.progress === 'number') {
+            setProgress(15 + ev.progress * 80, 'جاري الترميز بمواصفات TikTok...');
+          }
+        });
+        const workerURL = await toBlobUrl(ffBase + 'worker.js', 'text/javascript', null, ffBase);
+        const coreURL = await toBlobUrl(coreBase + 'ffmpeg-core.js', 'text/javascript', null, coreBase);
+        const wasmURL = await toBlobUrl(coreBase + 'ffmpeg-core.wasm', 'application/wasm', 'جاري تحميل محرك FFmpeg', null);
+        setProgress(15, 'جاري تشغيل محرك FFmpeg...');
+        await ffmpeg.load({ classWorkerURL: workerURL, coreURL: coreURL, wasmURL: wasmURL });
+        state.ffmpeg = ffmpeg;
+        state.ffmpegLoaded = true;
+        el.ffmpegStatusTag.textContent = 'FFmpeg.wasm جاهز';
+        return ffmpeg;
+      }
+
+      function dataUrlToBlob(dataUrl, fallbackMime) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : (fallbackMime || 'image/jpeg');
+        const bin = atob(parts[1]);
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      async function canvasToSafeBlob(canvas, mime, quality) {
+        let blob = null;
+        try {
+          blob = await new Promise(function (res) {
+            if (typeof canvas.toBlob === 'function') {
+              canvas.toBlob(function (b) { res(b); }, mime, quality);
+            } else {
+              res(null);
+            }
+          });
+        } catch (e) {
+          blob = null;
+        }
+        if (!blob) {
+          try {
+            const dataUrl = canvas.toDataURL(mime, quality);
+            if (dataUrl && dataUrl.indexOf('data:') === 0) {
+              blob = dataUrlToBlob(dataUrl, mime);
+            }
+          } catch (e2) {
+            blob = null;
+          }
+        }
+        return blob;
+      }
+
+      async function processImage() {
+        const format = el.imageFormatSelect.value;
+        const maxDim = parseInt(el.imageScaleSelect.value, 10);
+        const aspect = el.imageAspectSelect.value;
+        const img = el.imagePreview;
+
+        if (!img.complete || !img.naturalWidth) {
+          await new Promise(function (resolve, reject) {
+            img.onload = resolve;
+            img.onerror = function () { reject(new Error('تعذر قراءة الصورة من الجهاز')); };
+          });
+        }
+
+        const natW = img.naturalWidth || state.meta.width || 1080;
+        const natH = img.naturalHeight || state.meta.height || 1080;
+        state.meta.width = natW;
+        state.meta.height = natH;
+
+        if (format === 'original' && aspect === 'keep') {
+          setProgress(100, 'تم تجهيز الصورة الأصلية');
+          return [{
+            id: 'img-1',
+            name: state.file.name,
+            blob: state.cachedBlob || state.file,
+            url: URL.createObjectURL(state.cachedBlob || state.file),
+            size: state.file.size,
+            durationLabel: natW + '×' + natH,
+            mimeType: state.file.type || 'image/jpeg'
+          }];
+        }
+
+        setProgress(30, 'جاري معالجة الصورة محلياً...');
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        let targetW = natW;
+        let targetH = natH;
+
+        if (aspect === 'blur_916') {
+          targetW = maxDim === 1440 ? 1080 : (maxDim === 0 ? 1080 : maxDim);
+          targetH = Math.round(targetW * (16 / 9));
+          canvas.width = targetW;
+          canvas.height = targetH;
+
+          const coverScale = Math.max(targetW / natW, targetH / natH);
+          const bgW = natW * coverScale;
+          const bgH = natH * coverScale;
+          ctx.save();
+          ctx.filter = 'blur(28px) brightness(0.65)';
+          ctx.drawImage(img, (targetW - bgW) / 2, (targetH - bgH) / 2, bgW, bgH);
+          ctx.restore();
+
+          const fitScale = Math.min(targetW / natW, targetH / natH);
+          const fgW = natW * fitScale;
+          const fgH = natH * fitScale;
+          ctx.drawImage(img, (targetW - fgW) / 2, (targetH - fgH) / 2, fgW, fgH);
+        } else {
+          if (maxDim > 0 && Math.max(targetW, targetH) > maxDim) {
+            if (targetW >= targetH) {
+              targetH = Math.max(1, Math.round((targetH / targetW) * maxDim));
+              targetW = maxDim;
+            } else {
+              targetW = Math.max(1, Math.round((targetW / targetH) * maxDim));
+              targetH = maxDim;
+            }
+          }
+          canvas.width = targetW;
+          canvas.height = targetH;
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+        }
+
+        const outMime = format === 'original' ? 'image/jpeg' : format;
+        let blob = await canvasToSafeBlob(canvas, outMime, 0.95);
+        if (!blob) blob = state.cachedBlob || state.file;
+
+        setProgress(100, 'اكتمل تجهيز الصورة');
+        const ext = (blob.type === 'image/png') ? '.png' : '.jpg';
+        const baseName = state.file.name.replace(/\.[^.]+$/, '');
+        return [{
+          id: 'img-1',
+          name: baseName + '_tiktok_HD' + ext,
+          blob: blob,
+          url: URL.createObjectURL(blob),
+          size: blob.size,
+          durationLabel: targetW + '×' + targetH,
+          mimeType: blob.type || outMime
+        }];
+      }
+
+      async function processVideoWithFFmpeg() {
+        const mode = el.videoModeSelect.value;
+        const aspect = el.videoAspectSelect.value;
+        const splitSec = parseInt(el.splitDurationSelect.value, 10);
+
+        const isMp4 = /\.mp4$/i.test(state.file.name) || state.file.type === 'video/mp4';
+        const durOk = splitSec === 0 || (state.meta.duration && state.meta.duration <= splitSec + 1);
+        if (mode === 'smart' && aspect === 'keep' && isMp4 && durOk) {
+          setProgress(100, 'الفيديو MP4 جاهز مباشرة');
+          return [{
+            id: 'vid-1',
+            name: state.file.name,
+            blob: state.cachedBlob || state.file,
+            url: URL.createObjectURL(state.cachedBlob || state.file),
+            size: state.file.size,
+            durationLabel: formatDuration(state.meta.duration),
+            mimeType: 'video/mp4'
+          }];
+        }
+
+        const ffmpeg = await ensureFFmpeg();
+        const inputName = 'input_' + Date.now() + (state.file.name.match(/\.[^.]+$/) || ['.mp4'])[0];
+        const buf = state.fileBytes ? new Uint8Array(state.fileBytes) : new Uint8Array(await state.file.arrayBuffer());
+        await ffmpeg.writeFile(inputName, buf);
+
+        let probeLog = '';
+        const logListener = function (ev) {
+          if (ev && ev.message) probeLog += ev.message + '\n';
+        };
+        if (typeof ffmpeg.on === 'function') ffmpeg.on('log', logListener);
+        try { await ffmpeg.exec(['-i', inputName]); } catch (e) {}
+        if (typeof ffmpeg.off === 'function') ffmpeg.off('log', logListener);
+
+        const isAlreadyH264 = /Video:\s*h264/i.test(probeLog);
+        const isAlreadyAac = !/Audio:/i.test(probeLog) || /Audio:\s*aac/i.test(probeLog);
+
+        const dur = state.meta.duration || 30;
+        const chunkLen = splitSec > 0 ? splitSec : Math.ceil(dur);
+        const totalChunks = Math.max(1, Math.ceil(dur / chunkLen));
+        const estChunkBytes = state.file.size / totalChunks;
+        const isTooHighRes = state.meta.width && Math.max(state.meta.width, state.meta.height) > 1920;
+        const canStreamCopy = (aspect === 'keep') && !isTooHighRes && ((mode === 'smart') || (mode === 'web_1080_30' && isAlreadyH264 && isAlreadyAac && (mode !== 'app_72mb' || estChunkBytes <= APP_MAX_BYTES)));
+
+        const results = [];
+        const baseName = state.file.name.replace(/\.[^.]+$/, '');
+
+        for (let i = 0; i < totalChunks; i++) {
+          const start = i * chunkLen;
+          const segDur = Math.min(chunkLen, dur - start);
+          if (segDur < 0.5 && i > 0) break;
+
+          const outName = 'out_' + i + '.mp4';
+          setProgress(15 + (i / totalChunks) * 80, (canStreamCopy ? 'نسخ فائق السرعة للمقطع ' : 'جاري الترميز بمواصفات تيك توك ') + (i + 1) + ' من ' + totalChunks + '...');
+
+          const args = ['-ss', String(start), '-t', String(segDur), '-i', inputName];
+          if (canStreamCopy) {
+            args.push('-c', 'copy', '-movflags', '+faststart', outName);
+          } else {
+            const is720 = mode === 'hd_720_30';
+            const is60 = mode === 'web_1080_60';
+            const isAppCap = mode === 'app_72mb';
+            const maxDim = is720 ? 720 : 1080;
+            const targetFps = is60 ? '60' : '30';
+            const audioKbps = 192;
+
+            let maxVideoKbps = is60 ? 12000 : (is720 ? 6000 : 10000);
+            if (isAppCap) {
+              const appCapKbps = Math.floor((68 * 1024 * 1024 * 8) / (Math.max(1, segDur) * 1000) - audioKbps);
+              maxVideoKbps = Math.min(maxVideoKbps, Math.max(1500, appCapKbps));
+            }
+
+            if (aspect === 'blur_916') {
+              const outW = is720 ? 720 : 1080;
+              const outH = is720 ? 1280 : 1920;
+              const vfBlur = "[0:v]split=2[bg][fg];[bg]scale=" + outW + ":" + outH + ":force_original_aspect_ratio=increase,crop=" + outW + ":" + outH + ",boxblur=20:5[bgb];[fg]scale=" + outW + ":" + outH + ":force_original_aspect_ratio=decrease[fgb];[bgb][fgb]overlay=(W-w)/2:(H-h)/2,setsar=1";
+              args.push('-vf', vfBlur);
+            } else {
+              const needsScale = !state.meta.width || Math.max(state.meta.width, state.meta.height) > maxDim;
+              if (needsScale) {
+                const scaleFilter = "scale='if(gt(iw,ih),min(" + maxDim + ",iw),-2)':'if(gt(iw,ih),-2,min(" + maxDim + ",ih))'";
+                args.push('-vf', scaleFilter);
+              }
+            }
+
+            args.push(
+              '-r', targetFps,
+              '-vsync', 'cfr',
+              '-c:v', 'libx264',
+              '-profile:v', 'high',
+              '-preset', 'ultrafast',
+              '-tune', 'zerolatency',
+              '-crf', isAppCap ? '22' : '19',
+              '-maxrate', maxVideoKbps + 'k',
+              '-bufsize', (maxVideoKbps * 2) + 'k',
+              '-pix_fmt', 'yuv420p',
+              '-c:a', 'aac',
+              '-ar', '48000',
+              '-ac', '2',
+              '-b:a', '192k',
+              '-movflags', '+faststart',
+              outName
+            );
+          }
+
+          await ffmpeg.exec(args);
+          const data = await ffmpeg.readFile(outName);
+          const blob = new Blob([data.buffer], { type: 'video/mp4' });
+          await ffmpeg.deleteFile(outName);
+
+          results.push({
+            id: 'vid-' + (i + 1),
+            name: totalChunks > 1 ? (baseName + '_tiktok_part' + (i + 1) + '.mp4') : (baseName + '_tiktok_HD.mp4'),
+            blob: blob,
+            url: URL.createObjectURL(blob),
+            size: blob.size,
+            durationLabel: formatDuration(start) + ' ← ' + formatDuration(start + segDur),
+            mimeType: 'video/mp4'
+          });
+        }
+
+        await ffmpeg.deleteFile(inputName);
+        setProgress(100, 'تم التجهيز بمواصفات TikTok HD');
+        return results;
+      }
+
+      async function processVideoWithBrowserFallback() {
+        setProgress(20, 'جاري التجهيز عبر محرك المتصفح المباشر...');
+        const video = document.createElement('video');
+        video.src = state.objectUrl;
+        video.muted = true;
+        video.playsInline = true;
+        await new Promise(function (res) { video.onloadedmetadata = res; });
+
+        const maxDim = el.videoModeSelect.value === 'hd_720_30' ? 720 : 1080;
+        let w = video.videoWidth || 720;
+        let h = video.videoHeight || 1280;
+        if (Math.max(w, h) > maxDim) {
+          if (w >= h) { h = Math.round((h / w) * maxDim); w = maxDim; }
+          else { w = Math.round((w / h) * maxDim); h = maxDim; }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        const stream = canvas.captureStream(30);
+        const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+          ? 'video/mp4;codecs=avc1'
+          : (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm');
+        const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
+        const chunks = [];
+        recorder.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
+
+        const done = new Promise(function (res) {
+          recorder.onstop = function () { res(new Blob(chunks, { type: mime })); };
+        });
+
+        recorder.start();
+        video.play();
+
+        function drawFrame() {
+          if (video.paused || video.ended) return;
+          ctx.drawImage(video, 0, 0, w, h);
+          const pct = 20 + (video.currentTime / (video.duration || 1)) * 75;
+          setProgress(pct, 'جاري التحويل في المتصفح...');
+          requestAnimationFrame(drawFrame);
+        }
+        drawFrame();
+
+        await new Promise(function (res) { video.onended = res; });
+        recorder.stop();
+        const blob = await done;
+        setProgress(100, 'اكتمل التجهيز');
+        const ext = mime.indexOf('mp4') !== -1 ? '.mp4' : '.webm';
+        return [{
+          id: 'vid-1',
+          name: state.file.name.replace(/\.[^.]+$/, '') + '_tiktok_HD' + ext,
+          blob: blob,
+          url: URL.createObjectURL(blob),
+          size: blob.size,
+          durationLabel: formatDuration(video.duration),
+          mimeType: mime
+        }];
+      }
+
+      async function shareSingleItem(item) {
+        const caption = el.captionInput ? el.captionInput.value.trim() : '';
+        const cleanMime = (item.mimeType || 'video/mp4').split(';')[0].trim();
+        const fileObj = new File([item.blob], item.name, { type: cleanMime });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+          try {
+            await navigator.share({ files: [fileObj], title: 'TikTok HD', text: caption || undefined });
+            showToast('تمت المشاركة بنجاح!', 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        showToast('استخدم زر «حفظ» ثم ارفع الملف عبر TikTok Studio في المتصفح لأعلى جودة.', 'info');
+      }
+
+      function renderPreparedItems() {
+        el.segmentsList.innerHTML = '';
+        el.outputSection.classList.remove('hidden');
+        el.outputCountBadge.textContent = state.preparedItems.length + ' ملف';
+        el.openTikTokWebBtn.disabled = state.preparedItems.length === 0;
+
+        state.preparedItems.forEach(function (item, idx) {
+          const row = document.createElement('div');
+          row.className = 'p-3.5 rounded-2xl bg-zinc-900/90 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const info = document.createElement('div');
+          info.className = 'min-w-0 space-y-0.5';
+
+          const title = document.createElement('div');
+          title.className = 'text-xs sm:text-sm font-bold text-white truncate';
+          title.dir = 'ltr';
+          title.textContent = (idx + 1) + '. ' + item.name;
+
+          const sub = document.createElement('div');
+          sub.className = 'text-[11px] text-zinc-400 flex items-center gap-2 flex-wrap';
+          const appOk = state.kind === 'video' ? item.size <= APP_MAX_BYTES : true;
+          sub.innerHTML = '<span dir="ltr">' + formatBytes(item.size) + '</span><span>•</span><span dir="ltr">' + item.durationLabel + '</span>' +
+            (appOk
+              ? '<span class="text-emerald-400 font-semibold">✓ ممتاز للويب والتطبيق</span>'
+              : '<span class="text-sky-400 font-semibold">✓ ممتاز للرفع عبر TikTok Studio بالمتصفح</span>');
+
+          info.appendChild(title);
+          info.appendChild(sub);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-2 shrink-0';
+
+          const dl = document.createElement('a');
+          dl.href = item.url;
+          dl.download = item.name;
+          dl.className = 'px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-bold text-white inline-flex items-center gap-1.5 transition';
+          dl.innerHTML = '<i data-lucide="download" class="w-3.5 h-3.5"></i><span>حفظ</span>';
+
+          const shareOne = document.createElement('button');
+          shareOne.type = 'button';
+          shareOne.className = 'px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-white/10 text-xs font-semibold text-zinc-200 inline-flex items-center gap-1.5 transition';
+          shareOne.innerHTML = '<i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>مشاركة</span>';
+          shareOne.addEventListener('click', function () {
+            shareSingleItem(item);
+          });
+
+          actions.appendChild(dl);
+          actions.appendChild(shareOne);
+          row.appendChild(info);
+          row.appendChild(actions);
+          el.segmentsList.appendChild(row);
+        });
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function resetWorkspace() {
+        clearPrepared();
+        try {
+          el.videoPreview.pause();
+          el.videoPreview.removeAttribute('src');
+          el.videoPreview.load();
+          el.imagePreview.removeAttribute('src');
+        } catch (e) {}
+        if (state.objectUrl) {
+          URL.revokeObjectURL(state.objectUrl);
+          state.objectUrl = null;
+        }
+        state.file = null;
+        state.fileBytes = null;
+        state.cachedBlob = null;
+        state.kind = null;
+        state.meta = { width: 0, height: 0, duration: 0, size: 0 };
+        el.mediaInput.value = '';
+        el.anyFileInput.value = '';
+        el.safeZoneOverlay.classList.add('hidden');
+        el.processProgressWrap.classList.add('hidden');
+        el.workspaceSection.classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('تم مسح الملف وإعادة الضبط', 'info');
+      }
+
+      // Event Listeners
+      el.pickMediaBtn.addEventListener('click', function () { el.mediaInput.click(); });
+      el.browseFilesBtn.addEventListener('click', function () { el.anyFileInput.click(); });
+      el.mediaInput.addEventListener('change', function (e) { handleSelectedFile(e.target.files[0]); e.target.value = ''; });
+      el.anyFileInput.addEventListener('change', function (e) { handleSelectedFile(e.target.files[0]); e.target.value = ''; });
+
+      el.dropZone.addEventListener('dragover', function (e) { e.preventDefault(); el.dropZone.classList.add('drop-active'); });
+      el.dropZone.addEventListener('dragleave', function () { el.dropZone.classList.remove('drop-active'); });
+      el.dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        el.dropZone.classList.remove('drop-active');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleSelectedFile(e.dataTransfer.files[0]);
+      });
+
+      el.toggleSafeZoneBtn.addEventListener('click', function () {
+        el.safeZoneOverlay.classList.toggle('hidden');
+      });
+
+      el.clearFileBtn.addEventListener('click', resetWorkspace);
+      el.resetNewUploadBtn.addEventListener('click', resetWorkspace);
+
+      el.hashtagChips.addEventListener('click', function (e) {
+        const chip = e.target.closest('button[data-tag]');
+        if (!chip) return;
+        const tag = chip.dataset.tag;
+        const cur = el.captionInput.value.trim();
+        if (cur.indexOf(tag) === -1) {
+          el.captionInput.value = cur ? (cur + ' ' + tag) : tag;
+        }
+      });
+
+      function copyCaptionToClipboard(silent) {
+        const txt = el.captionInput.value.trim();
+        if (!txt) {
+          if (!silent) showToast('اكتب وصفاً أولاً للنسخ', 'info');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('تم نسخ الوصف والهاشتاجات', 'success');
+          }).catch(function () {});
+        }
+      }
+
+      el.copyCaptionBtn.addEventListener('click', function () { copyCaptionToClipboard(false); });
+
+      el.openTikTokWebBtn.addEventListener('click', function () {
+        copyCaptionToClipboard(true);
+        window.open('https://www.tiktok.com/tiktokstudio/upload', '_blank', 'noopener,noreferrer');
+      });
+
+      el.prepareBtn.addEventListener('click', async function () {
+        if (!state.file) return;
+        el.prepareBtn.disabled = true;
+        try {
+          if (state.kind === 'image') {
+            state.preparedItems = await processImage();
+          } else if (el.videoEngineSelect.value === 'browser') {
+            state.preparedItems = await processVideoWithBrowserFallback();
+          } else {
+            try {
+              state.preparedItems = await processVideoWithFFmpeg();
+            } catch (ffErr) {
+              el.ffmpegStatusTag.textContent = 'فشل FFmpeg: ' + (ffErr && ffErr.message ? ffErr.message.slice(0, 45) : 'خطأ');
+              showToast('تعذر FFmpeg، تم التحويل لمحرك المتصفح', 'info');
+              state.preparedItems = await processVideoWithBrowserFallback();
+            }
+          }
+          renderPreparedItems();
+          showToast('اكتمل التجهيز! احفظ الملف ثم افتح TikTok Studio للرفع', 'success');
+        } catch (err) {
+          showToast('خطأ في المعالجة: ' + err.message, 'error');
+        } finally {
+          el.prepareBtn.disabled = false;
+        }
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
